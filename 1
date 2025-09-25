@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兆督农牧 - 蛋鸡自办料专家</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary-color: #2e7d32; /* 深绿色 */
+            --secondary-color: #81c784; /* 浅绿色 */
+            --accent-color: #ff9800; /* 橙色 */
+            --light-bg: #f5f5f5;
+            --dark-text: #333;
+            --light-text: #f5f5f5;
+            --transition: all 0.3s ease;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            overflow-x: hidden; /* 防止横向滚动条 */
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+        a:hover {
+            color: var(--accent-color);
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #e68a00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+            color: var(--light-text);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            font-size: 2em;
+            margin-right: 15px;
+            animation: pulse 2s infinite; /* Logo动画 */
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .logo h1 {
+            font-size: 1.8em;
+            margin: 0;
+        }
+        .tagline {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 10;
+        }
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 10px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav li {
+            margin-left: 20px;
+        }
+        nav a {
+            color: var(--light-text);
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            display: block;
+        }
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section with Swiper */
+        .hero-swiper {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            height: 500px; /* 固定高度 */
+        }
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+        .swiper-slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .swiper-slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .swiper-slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .swiper-slide p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .swiper-pagination-bullet-active {
+            background-color: var(--accent-color) !important;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--accent-color) !important;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 60px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Stats / Numbers */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+            color: white;
+            padding: 50px 0;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Company Intro */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .intro-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Services */    /*卡片这块*/
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+             content: '';
+             position: absolute;
+             top: 0; left: -100%;
+             width: 100%; height: 100%;
+             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+             transition: 0.5s;
+        }
+        .service-card:hover::before {
+            left: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 2em;
+        }
+        .service-content {
+            padding: 20px;
+        }
+        .service-content h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* Tech Support */
+        .tech-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .tech-main {
+            flex: 2;
+            min-width: 300px;
+        }
+        .tech-sidebar {
+            flex: 1;
+            min-width: 250px;
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .tech-main h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+        }
+        .tech-main h3:first-child {
+            margin-top: 0;
+        }
+        .tech-points {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tech-points li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .tech-points li::before {
+            content: "\f00c"; /* Font Awesome Checkmark */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: #e0f2e1; /* Very light green */
+            padding: 50px 0;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+        .testimonials .section-title {
+            text-align: center;
+            border: none;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+        .testimonial-swiper {
+            padding: 0 50px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .testimonial-text::before, .testimonial-text::after {
+            content: """;
+            font-size: 3em;
+            color: var(--secondary-color);
+            opacity: 0.5;
+            position: absolute;
+        }
+        .testimonial-text::before {
+            top: -20px;
+            left: -15px;
+        }
+        .testimonial-text::after {
+            bottom: -40px;
+            right: -15px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin-right: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+        .author-info h4 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+        .author-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .swiper-pagination-testimonial {
+            position: static !important;
+            margin-top: 20px;
+        }
+
+        /* FAQ */
+        .faq-section {
+            margin-bottom: 60px;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-question:hover {
+            background-color: #eee;
+        }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background-color: white;
+        }
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px; /* Should be enough for content */
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .contact-info {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .contact-detail i {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #333, #111);
+            color: white;
+            padding: 50px 0 20px 0;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        .footer-section ul li a {
+            color: #bbb;
+            transition: var(--transition);
+        }
+        .footer-section ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .social-icons a {
+            display: inline-block;
+            color: white;
+            background-color: #555;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: var(--transition);
+        }
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9em;
+            opacity: 0.8;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: none;
+            z-index: 999;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        #backToTop:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row-reverse; /* Move menu button to the left */
+                justify-content: space-between;
+            }
+            .logo {
+                order: 2; /* Move logo to the right */
+            }
+            .menu-toggle {
+                display: flex;
+                order: 1;
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 80%;
+                background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                clip-path: circle(0px at top right); /* Initial state */
+                transition: clip-path 0.5s ease-in-out;
+                z-index: 99;
+            }
+            nav.open {
+                clip-path: circle(1500px at top right); /* Final state */
+            }
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            nav li {
+                margin: 15px 0;
+            }
+            .hero-swiper {
+                height: 400px;
+            }
+            .swiper-slide h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" title="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-egg"></i>
+                <div>
+                    <h1>兆督农牧</h1>
+                    <div class="tagline">蛋鸡自办料专家</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#stats">数据成就</a></li>
+                    <li><a href="#intro">公司简介</a></li>
+                    <li><a href="#service">自办料服务</a></li>
+                    <li><a href="#tech">技术支持</a></li>
+                    <li><a href="#testimonials">客户评价</a></li>
+                    <li><a href="#faq">常见问题</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Hero Section with Swiper -->
+        <section id="home" class="hero-swiper">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" style="background-image: url('https://img.alicdn.com/imgextra/i4/2213532858/O1CN01e7b1pN1P3v1Q2p1pN_!!2213532858.jpg');">
+                        <div class="swiper-slide-content">
+                            <h2>引领蛋鸡养殖新未来</h2>
+                            <p>兆督农牧致力于为蛋鸡养殖户提供专业、高效、经济的自办料解决方案，助力您的养殖事业蒸蒸日上。</p>
+                            <a href="#contact" class="btn">立即咨询 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide" style="background-image: url('https://img.alicdn.com/imgextra/i1/2213532858/O1CN01ZQ1Q1Q1P3v1Q2p1pN_!!2213532858.jpg');"> <!-- 假设第二张图 -->
+                        <div class="swiper-slide-content">
+                            <h2>专业配方，精准营养</h2>
+                            <p>我们的专家团队根据不同生长阶段定制配方，确保蛋鸡获得最佳营养，提升产蛋率与蛋品质量。</p>
+                            <a href="#service" class="btn">了解服务 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide" style="background-image: url('https://img.alicdn.com/imgextra/i2/2213532858/O1CN01YR1R1R1P3v1Q2p1pN_!!2213532858.jpg');"> <!-- 假设第三张图 -->
+                        <div class="swiper-slide-content">
+                            <h2>全程技术指导</h2>
+                            <p>从原料采购到饲料加工，我们提供一站式技术支持，让您轻松掌握自办料核心技术。</p>
+                            <a href="#tech" class="btn">获取支持 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2017">0</span>
+                    <span class="stat-label">成立年份</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5000">0</span>
+                    <span class="stat-label">服务鸡场</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span>
+                    <span class="stat-label">% 平均降本</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-label">小时技术支持</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="intro">
+            <h2 class="section-title">公司简介</h2>
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <p>河北兆督农牧科技有限公司成立于 2017 年 3 月，是一家深耕于蛋鸡行业的专业科技服务公司。我们深刻理解养殖户的需求与挑战，专注于提供饲料营养技术与养殖管理指导。</p>
+                    <p>我们首创并大力推广的“蛋鸡自办料模式”，凭借其显著的降本增效优势，已成功服务于全国数千家蛋鸡养殖场。该模式不仅有效降低了饲料成本，更通过精准营养提升了蛋鸡生产性能，帮助养殖户实现经济效益的最大化。</p>
+                </div>
+                <div class="intro-image">
+                    <i class="fas fa-seedling fa-10x" style="color: var(--secondary-color); width: 100%; text-align: center;"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="service">
+            <h2 class="section-title">蛋鸡自办料服务</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>专业科学配方</h3>
+                        <p>由资深营养专家根据蛋鸡不同生长阶段（育雏、育成、产蛋）量身定制精准配方，确保营养均衡，满足蛋鸡最佳生产需求。</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>显著降本增效</h3>
+                        <p>通过自购原料、按需配制，有效剔除中间商差价，大幅降低饲料成本；精准营养提升蛋鸡健康度和产蛋率，实现双重效益。</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>全程技术指导</h3>
+                        <p>从原料选择、采购建议、设备选型到饲料加工、科学饲喂，提供一站式、手把手的技术支持，确保自办料顺利实施。</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>动态营养调整</h3>
+                        <p>根据季节变化、蛋鸡实际生产表现及市场行情，提供实时配方优化服务，使蛋鸡始终保持最佳营养状态。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; color: var(--primary-color);">什么是蛋鸡自办料？</h3>
+            <p style="margin-top: 15px;">蛋鸡自办料是指蛋鸡养殖户或养殖场根据蛋鸡的不同生长阶段、生产性能以及市场情况，自行采购原料，按照科学的配方进行混合配制而成的饲料。这种模式能够更精准地满足蛋鸡的营养需求，同时也有助于降低饲料成本，是现代高效、精细化养殖的重要趋势。</p>
+        </section>
+
+        <section id="tech">
+            <h2 class="section-title">技术支持</h2>
+            <div class="tech-content">
+                <div class="tech-main">
+                    <h3>专业技术团队</h3>
+                    <p>兆督农牧汇聚了一批在蛋鸡养殖和饲料营养领域拥有丰富实战经验和深厚理论基础的专家和技术人员。他们不仅是知识的传播者，更是问题的解决者，能够为您的鸡场提供全方位、深层次的技术支持。</p>
+                    
+                    <h3>技术研发与创新</h3>
+                    <p>创新是企业发展的源动力。我们持续投入研发资源，与国内外顶尖科研机构和高校建立紧密合作关系，紧跟行业前沿技术动态。在蛋鸡动态营养、精准饲喂、疾病预防等领域不断取得突破，并将这些科研成果快速转化为切实可行的生产力，应用于我们的自办料服务体系中。</p>
+                    <ul class="tech-points">
+                        <li>与XX农业大学建立长期合作关系</li>
+                        <li>拥有蛋鸡动态营养模型核心算法</li>
+                        <li>多项自办料配套技术专利</li>
+                        <li>定期发布行业技术白皮书</li>
+                    </ul>
+                </div>
+                <div class="tech-sidebar">
+                    <h3>我们的服务</h3>
+                    <ul class="tech-points">
+                        <li><strong>定期培训：</strong> 系统化课程，涵盖养殖技术、饲料配制、疫病防控等，全面提升您的团队专业素养。</li>
+                        <li><strong>现场指导：</strong> 资深技术工程师定期上门服务，深入鸡舍，实地诊断问题，提供个性化解决方案。</li>
+                        <li><strong>远程咨询：</strong> 7x24小时在线客服与技术热线，随时解答您的疑问。</li>
+                        <li><strong>配方优化：</strong> 根据您的实际情况，提供定制化的饲料配方调整建议。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials">
+            <h2 class="section-title">客户评价</h2>
+            <div class="container testimonial-swiper">
+                <div class="swiper testimonialSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-text">
+                                    使用兆督农牧的自办料方案一年了，饲料成本降低了15%以上，蛋鸡的产蛋率和蛋品质量也明显提升。他们的技术指导非常到位，从配料到喂养都给了我们很大帮助。
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">张</div>
+                                    <div class="author-info">
+                                        <h4>张先生</h4>
+                                        <p>河北邢台某蛋鸡场</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-text">
+                                    以前总是被饲料厂牵着鼻子走，价格高还不一定适合。兆督的专家帮我们制定了自己的配方，现在心里有底了，效益也好了很多。非常感谢他们的专业服务！
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">李</div>
+                                    <div class="author-info">
+                                        <h4>李女士</h4>
+                                        <p>山东菏泽养殖户</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-text">
+                                    兆督的技术团队非常专业，不仅提供了详细的自办料指导，还根据我们当地的原料情况给出了优化建议。服务响应速度快，解决问题很及时。
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">王</div>
+                                    <div class="author-info">
+                                        <h4>王先生</h4>
+                                        <p>河南安阳合作社</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination swiper-pagination-testimonial"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <h2 class="section-title">常见问题</h2>
+            <div class="container faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        自办料需要哪些设备？ <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>基础的自办料设备主要包括：粉碎机（用于粉碎玉米、豆粕等大颗粒原料）、混合机（用于将各种粉状原料均匀混合）和配料秤（用于精确称量各种原料）。根据您的养殖规模和预算，可以选择不同规格和自动化程度的设备。我们可以根据您的具体情况提供设备选型建议。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        自办料真的比商品料便宜吗？ <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>是的，在大多数情况下是的。自办料的核心优势在于去除了饲料厂的加工费、品牌溢价、经销商利润等多个中间环节。您可以直接从原料产地或大型贸易商处采购，成本大幅降低。当然，这需要您有一定的技术和管理能力，这也是我们提供全程技术指导服务的价值所在。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        我没有技术背景，能学会自办料吗？ <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>完全不用担心！我们服务的很多客户都是从零开始学习的。兆督农牧提供从理论到实践的全套培训课程，并有经验丰富的技术工程师进行现场指导和长期跟踪服务。我们会手把手教您如何选料、配料、加工和饲喂，确保您能够顺利掌握。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        你们的配方会定期更新吗？ <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>是的。我们的配方不是一成不变的。我们会根据最新的科研成果、原料市场价格波动、不同地区和季节蛋鸡的营养需求变化等因素，定期（通常每季度）对基础配方进行评估和优化。同时，我们也提供“动态营养技术服务”，根据您的鸡群实时生产数据，进行个性化的配方微调。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3>发送消息</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="您的姓名" required>
+                        <input type="email" placeholder="您的邮箱" required>
+                        <input type="tel" placeholder="您的电话">
+                        <textarea placeholder="留言内容..." required></textarea>
+                        <button type="submit" class="btn">发送消息</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>联系信息</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>公司地址</h4>
+                            <p>河北省邯郸市丛台路东方澜庭</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>联系电话</h4>
+                            <p>400-8010902</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>电子邮箱</h4>
+                            <p>zibanliao@163.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>工作时间</h4>
+                            <p>周一至周五: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>兆督农牧，专注于蛋鸡自办料服务，以科技驱动农业，助力养殖户实现高效、可持续发展。</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                    <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                    <a href="#" aria-label="腾讯微博"><i class="fab fa-tencent-weibo"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="#intro">公司简介</a></li>
+                    <li><a href="#service">服务项目</a></li>
+                    <li><a href="#tech">技术优势</a></li>
+                    <li><a href="#testimonials">客户评价</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>服务支持</h3>
+                <ul>
+                    <li><a href="#">技术文档下载</a></li>
+                    <li><a href="#">在线培训课程</a></li>
+                    <li><a href="#">原料供应商名录</a></li>
+                    <li><a href="#">设备选型指南</a></li>
+                </ul>
+            </div>
+             <div class="footer-section">
+                <h3>关注公众号</h3>
+                <div style="background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center; color: #666; border-radius: 5px;">
+                    <i class="fas fa-qrcode fa-2x"></i>
+                    <span style="margin-left: 10px;">二维码 (微信公众号)</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 河北兆督农牧科技有限公司. 保留所有权利. 冀ICP备XXXXXXXX号</p>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper for Hero
+        const heroSwiper = new Swiper('.mySwiper', {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        // Initialize Swiper for Testimonials
+        const testimonialSwiper = new Swiper('.testimonialSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            pagination: {
+                el: ".swiper-pagination-testimonial",
+                clickable: true,
+            },
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('open');
+            mainNav.classList.toggle('open');
+        });
+
+        // Close menu when clicking a link (on mobile)
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('open');
+                mainNav.classList.remove('open');
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Simple form submission handler (prevents default action for demo)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的留言！我们会尽快与您联系。'); // Simple alert for demo
+            this.reset();
+        });
+
+        // Basic active link highlighting on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Back to Top Button
+            const backToTopButton = document.getElementById("backToTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopButton.classList.add("show");
+            } else {
+                backToTopButton.classList.remove("show");
+            }
+        });
+
+        // Back to Top Button Click
+        document.getElementById("backToTop").addEventListener("click", function(){
+            document.body.scrollTop = 0; // For Safari
+            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        });
+
+        // Simple Number Counter Animation for Stats
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger animation when stats section is in view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = document.querySelectorAll('.stat-number');
+                    statNumbers.forEach(span => {
+                        const target = parseInt(span.getAttribute('data-target'));
+                        animateValue(span, 0, target, 2000);
+                    });
+                    observer.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
